@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jerry Cui — AI Engineer · Agents, Knowledge Graphs, Vision</title>
+<meta name="description" content="Jerry Cui builds AI that reasons, sees and acts: knowledge graphs, computer vision and LLM agents. NUS MTech (AI). Open to AI roles from March 2027.">
+<meta name="theme-color" content="#0c0d0b">
+<meta property="og:title" content="Jerry Cui — AI Engineer">
+<meta property="og:description" content="AI that reasons, sees and acts. Knowledge graphs · Computer vision · Agents.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c0d0b'/%3E%3Ctext x='32' y='42' text-anchor='middle' fill='%23c8ff4d' font-size='28' font-family='monospace' font-weight='bold'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0d0b; --panel:#131512; --panel2:#181a16; --line:#262923; --line2:#34382f;
+  --text:#ecebe4; --muted:#9a9c91; --dim:#6c6f65;
+  --sig:#c8ff4d; --sig-dim:#c8ff4d22; --warn:#ffb547; --cyan:#7fd4ff;
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'Manrope','Noto Sans SC',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;opacity:.28;mask-image:radial-gradient(ellipse at 70% 0%,#000 0%,transparent 65%)}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+html[data-lang="en"] [lang="zh"], html[data-lang="zh"] [lang="en"]{display:none!important}
+.mono{font-family:var(--mono)}
+.sig{color:var(--sig)}
+:focus-visible{outline:2px solid var(--sig);outline-offset:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:var(--sig);color:#000;padding:8px 12px}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:#0c0d0bd9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font:600 15px var(--mono);text-decoration:none;display:flex;gap:10px;align-items:center}
+.brand b{color:var(--sig)}
+.brand span{color:var(--muted);font-weight:400}
+nav{display:flex;gap:26px;align-items:center;font-size:14px}
+nav a{text-decoration:none;color:var(--muted)} nav a:hover{color:var(--text)}
+.lang{font:500 12px var(--mono);border:1px solid var(--line2);background:none;color:var(--text);border-radius:999px;padding:6px 12px;cursor:pointer}
+.lang:hover{border-color:var(--sig)}
+.lang{white-space:nowrap}.term-top span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media(max-width:760px){nav a:not(.keep){display:none}.brand span{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:72px 0 56px}
+.status{display:inline-flex;gap:10px;align-items:center;font:500 12.5px var(--mono);color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:7px 14px;margin-bottom:28px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 4px var(--sig-dim);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px transparent}}
+h1{font:400 clamp(48px,6.6vw,88px)/.98 var(--serif);letter-spacing:-.02em;margin:0 0 24px}
+h1 em{color:var(--sig);font-style:italic}
+html[data-lang="zh"] h1{font:700 clamp(34px,4.6vw,60px)/1.2 var(--sans);letter-spacing:0}
+.lede{font-size:18px;color:#c9c9c0;max-width:540px;margin:0 0 32px}
+.lede strong{color:var(--text)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 14px var(--sans);padding:12px 20px;border-radius:8px;border:1px solid var(--line2);transition:.15s}
+.btn:hover{border-color:var(--text)}
+.btn.primary{background:var(--sig);color:#0c0d0b;border-color:var(--sig)}
+.btn.primary:hover{filter:brightness(1.08)}
+.meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px 20px;font:13px var(--mono);color:var(--dim)}
+
+/* trace terminal */
+.term{background:var(--panel);border:1px solid var(--line2);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px -30px #000,0 0 0 1px #ffffff05}
+.term-top{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font:12px var(--mono);color:var(--dim)}
+.term-top i{width:10px;height:10px;border-radius:50%;background:var(--line2)}
+.term-top span{margin-left:8px;flex:1}
+.replay{background:none;border:1px solid var(--line2);color:var(--muted);font:11px var(--mono);border-radius:6px;padding:3px 9px;cursor:pointer}
+.replay:hover{color:var(--sig);border-color:var(--sig)}
+.trace{font:13.5px/2 var(--mono);padding:22px 22px 26px;min-height:0;margin:0;white-space:pre-wrap}
+.trace .l{display:block}
+.k-user{color:var(--cyan)} .k-plan{color:var(--muted)} .k-tool{color:var(--warn)} .k-obs{color:#d8d8cf} .k-ok{color:var(--sig)} .k-dim{color:var(--dim)}
+.caret{display:inline-block;width:8px;height:15px;background:var(--sig);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* proof strip */
+.proof{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.proof div{padding:24px 22px;border-right:1px solid var(--line)}
+.proof div:last-child{border-right:0}
+.proof b{display:block;font:400 44px/1 var(--serif);color:var(--text);margin-bottom:10px}
+.proof b small{font-size:22px;color:var(--muted)}
+.proof p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
+
+/* sections */
+section{padding:96px 0 0}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sig);margin:0 0 14px}
+h2{font:400 clamp(36px,4.4vw,56px)/1.04 var(--serif);margin:0 0 16px;letter-spacing:-.01em}
+h2 em{font-style:italic;color:var(--muted)}
+html[data-lang="zh"] h2{font:700 clamp(28px,3.4vw,40px)/1.25 var(--sans)}
+.sub{color:var(--muted);max-width:640px;margin:0 0 40px}
+
+/* stack */
+.stack{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:start}
+.layers{display:flex;flex-direction:column;gap:8px}
+.layer{all:unset;cursor:pointer;display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel);transition:.15s}
+.layer:hover{border-color:var(--line2)}
+.layer[aria-selected="true"]{border-color:var(--sig);background:linear-gradient(90deg,var(--sig-dim),transparent 70%)}
+.layer .n{font:12px var(--mono);color:var(--dim)}
+.layer h3{margin:0;font:600 16px var(--sans)}
+.layer .t{font:12px var(--mono);color:var(--muted)}
+.layer[aria-selected="true"] .n{color:var(--sig)}
+.detail{position:sticky;top:96px;background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:28px}
+.detail h3{font:400 30px/1.15 var(--serif);margin:0 0 10px}
+html[data-lang="zh"] .detail h3{font:700 22px/1.35 var(--sans)}
+.detail p{color:#c9c9c0;margin:0 0 18px}
+.ev{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ev li{font-size:14px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.ev li span{display:block;font:11px var(--mono);color:var(--sig);letter-spacing:.06em;margin-bottom:3px}
+
+/* projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{font:500 13px var(--mono);background:none;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:7px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{color:#0c0d0b;background:var(--sig);border-color:var(--sig)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:14px;padding:26px;border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:.18s;position:relative}
+.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.card.wide{grid-column:span 2}
+.card .top{display:flex;justify-content:space-between;gap:12px;font:11.5px var(--mono);color:var(--dim);letter-spacing:.05em;text-transform:uppercase}
+.card .top .team{color:var(--warn)}
+.card h3{font:400 30px/1.1 var(--serif);margin:0}
+html[data-lang="zh"] .card h3{font:700 21px/1.35 var(--sans)}
+.card p{margin:0;color:#c3c3ba;font-size:15px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:12px var(--mono)}
+.flow span{padding:4px 9px;border:1px solid var(--line2);border-radius:5px;color:var(--text);background:var(--panel2)}
+.flow i{color:var(--dim);font-style:normal}
+.flow span:last-child{border-color:var(--sig);color:var(--sig)}
+.card .stat{font:12.5px var(--mono);color:var(--sig)}
+.card .more{font:12px var(--mono);color:var(--muted);margin-top:auto}
+.card:hover .more{color:var(--sig)}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.card.wide{grid-column:auto}}
+
+/* principles */
+.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pr{padding:24px;border-top:2px solid var(--sig);background:var(--panel);border-radius:0 0 12px 12px}
+.pr .mono{font-size:12px;color:var(--dim)}
+.pr h3{font:600 17px/1.3 var(--sans);margin:12px 0 8px}
+.pr p{font-size:14px;color:var(--muted);margin:0 0 14px}
+.pr small{font:11.5px var(--mono);color:var(--sig)}
+
+/* timeline */
+.tl{border-left:1px solid var(--line2);margin-left:8px}
+.ti{position:relative;padding:0 0 36px 32px;display:grid;grid-template-columns:200px 1fr;gap:24px}
+.ti::before{content:"";position:absolute;left:-6px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--line2)}
+.ti.now::before{border-color:var(--sig);background:var(--sig)}
+.ti .when{font:12.5px var(--mono);color:var(--muted)}
+.ti .when b{display:block;color:var(--text);font-weight:600;margin-bottom:2px}
+.ti h3{margin:0 0 4px;font:600 18px var(--sans)}
+.ti .org{color:var(--muted);font-size:14px;margin-bottom:10px}
+.ti ul{margin:0;padding-left:18px;color:#c3c3ba;font-size:14.5px}
+.ti li{margin-bottom:4px}
+.ti li b{color:var(--text)}
+@media(max-width:760px){.ti{grid-template-columns:1fr;gap:6px}}
+
+/* contact */
+.contact{margin:110px 0 0;padding:64px 48px;border:1px solid var(--line2);border-radius:18px;background:radial-gradient(ellipse at 100% 0%,#c8ff4d1a,transparent 55%),var(--panel);display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:end}
+.contact h2{margin-bottom:12px}
+.contact p{color:var(--muted);margin:0}
+.links{display:flex;flex-direction:column;gap:10px}
+.links a{display:flex;justify-content:space-between;text-decoration:none;font:14px var(--mono);padding:12px 16px;border:1px solid var(--line2);border-radius:8px}
+.links a:hover{border-color:var(--sig);color:var(--sig)}
+footer{padding:48px 0;color:var(--dim);font:12.5px var(--mono);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* dialog */
+dialog{max-width:680px;width:calc(100% - 32px);background:var(--panel);color:var(--text);border:1px solid var(--line2);border-radius:16px;padding:32px}
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
+dialog h3{font:400 36px/1.1 var(--serif);margin:6px 0 18px}
+html[data-lang="zh"] dialog h3{font:700 24px/1.3 var(--sans)}
+dialog h4{font:500 11.5px var(--mono);color:var(--sig);letter-spacing:.08em;text-transform:uppercase;margin:20px 0 6px}
+dialog p{margin:0;color:#c9c9c0}
+dialog .x{position:absolute;right:18px;top:14px;background:none;border:0;color:var(--muted);font-size:26px;cursor:pointer}
+dialog .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+dialog .tags span{font:12px var(--mono);border:1px solid var(--line2);border-radius:5px;padding:3px 8px;color:var(--muted)}
+dialog .btn{margin-top:24px}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:960px){
+  .hero,.stack,.contact{grid-template-columns:1fr}
+  .proof{grid-template-columns:repeat(2,1fr)} .proof div:nth-child(2){border-right:0} .proof div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .principles{grid-template-columns:repeat(2,1fr)}
+  .detail{position:static}
+  .contact{padding:40px 28px}
+}
+@media(max-width:560px){.principles{grid-template-columns:1fr}.trace{font-size:12px;min-height:360px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pillar{all:unset;box-sizing:border-box;cursor:pointer;padding:30px 26px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:flex;flex-direction:column;gap:12px;transition:.18s}
+.pillar:hover{border-color:var(--sig);transform:translateY(-2px)}
+.pillar .verb{font:500 12px var(--mono);color:var(--sig);letter-spacing:.12em;text-transform:uppercase}
+.pillar .glyph{font:400 56px/1 var(--serif);color:var(--text)}
+.pillar h3{font:400 32px/1.1 var(--serif);margin:0}
+html[data-lang="zh"] .pillar h3{font:700 22px/1.3 var(--sans)}
+.pillar p{margin:0;color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{font:12px var(--mono);padding:4px 9px;border:1px solid var(--line2);border-radius:5px;color:#d0d0c7}
+.pillar .go{font:12px var(--mono);color:var(--dim);margin-top:auto;padding-top:8px}
+.pillar:hover .go{color:var(--sig)}
+.meet{margin-top:18px;padding:16px 20px;border:1px dashed var(--line2);border-radius:10px;font-size:14.5px;color:var(--muted)}
+.meet b{color:var(--sig);font:500 12px var(--mono);letter-spacing:.08em;margin-right:10px}
+@media(max-width:960px){.pillars{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><b>&gt;_</b> jerry.cui <span lang="en">/ AI engineer</span><span lang="zh">/ AI 工程师</span></a>
+  <nav aria-label="Main">
+    <a href="#focus"><span lang="en">Focus</span><span lang="zh">方向</span></a>
+    <a href="#work"><span lang="en">Work</span><span lang="zh">项目</span></a>
+    <a href="#experience"><span lang="en">Experience</span><span lang="zh">经历</span></a>
+    <a href="#contact" class="keep"><span lang="en">Contact</span><span lang="zh">联系</span></a>
+    <button class="lang" id="lang" aria-label="Switch language">中文</button>
+  </nav>
+</div></header>
+
+<main id="main"><div class="wrap" id="top">
+
+<section class="hero" style="padding-top:72px">
+  <div>
+    <div class="status"><span class="dot"></span>
+      <span lang="en">Open to AI roles · from Mar 2027</span>
+      <span lang="zh">求职中：AI 方向 · 2027 年 3 月起</span>
+    </div>
+    <h1 lang="en">I build AI that <em>reasons, sees</em> and <em>acts.</em></h1>
+    <h1 lang="zh">我做会<span class="sig">推理</span>、<br>能<span class="sig">看懂</span>、会<span class="sig">行动</span><br>的 AI。</h1>
+    <p class="lede" lang="en"><strong>Jerry Cui.</strong> Knowledge graphs, computer vision and LLM agents, built on real data. NUS AI master’s, two years of professional experience in Canada.</p>
+    <p class="lede" lang="zh"><strong>崔江山</strong>。专注知识图谱、计算机视觉与大模型智能体，并在真实数据上落地。新加坡国立大学人工智能硕士在读，两年加拿大工作经验。</p>
+    <div class="cta">
+      <a class="btn primary" href="#work"><span lang="en">See my work</span><span lang="zh">查看项目</span> →</a>
+      <a class="btn" href="mailto:jiangshan1030@gmail.com"><span lang="en">Email me</span><span lang="zh">发邮件</span></a>
+      <a class="btn" href="https://github.com/Jerry00C" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="meta"><span>NUS · MTech AI</span><span>UofT · Computer Engineering + AI minor</span></div>
+  </div>
+
+  <div class="term" aria-label="Animated summary of Jerry's profile">
+    <div class="term-top"><i></i><i></i><i></i><span>jerry.run()</span><button class="replay" id="replay">↻ replay</button></div>
+    <pre class="trace" id="trace" aria-live="off"></pre>
+  </div>
+</section>
+
+<div class="proof reveal" aria-label="Proof points">
+  <div><b>10/10</b><p lang="en">Correct answers in a ten-question internal ERP evaluation.</p><p lang="zh">内部十题 ERP 问答评测中答对的题数。</p></div>
+  <div><b>256k</b><p lang="en">Sampled frames in the video research pipeline.</p><p lang="zh">视频研究流程中的采样帧。</p></div>
+  <div><b>5</b><p lang="en">Agent systems shipped or prototyped.</p><p lang="zh">个智能体系统。</p></div>
+  <div><b>5</b><p lang="en">Engineers led at a startup.</p><p lang="zh">人研发团队由我带领。</p></div>
+</div>
+
+<section id="focus" class="reveal">
+  <p class="eyebrow">01 · <span lang="en">Focus</span><span lang="zh">方向</span></p>
+  <h2 lang="en">Three skills. <em>One system.</em></h2>
+  <h2 lang="zh">三种能力，一个系统。</h2>
+  <p class="sub" lang="en">Pick one to see the projects.</p>
+  <p class="sub" lang="zh">点击查看对应项目。</p>
+  <div class="pillars" id="pillars"></div>
+  <p class="meet"><b lang="en">WHERE THEY MEET</b><b lang="zh">交汇点</b><span lang="en">Agents that query knowledge graphs. Agents that read images.</span><span lang="zh">能查询知识图谱的智能体，能看懂图片的智能体。</span></p>
+</section>
+
+<section id="work" class="reveal">
+  <p class="eyebrow">02 · <span lang="en">Selected work</span><span lang="zh">精选项目</span></p>
+  <h2 lang="en">Selected work, <em>on GitHub.</em></h2>
+  <h2 lang="zh">项目实践，代码可查。</h2>
+  <div class="filters" role="group" aria-label="Filter projects" id="filters" style="margin-top:28px"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="experience" class="reveal">
+  <p class="eyebrow">03 · <span lang="en">Experience</span><span lang="zh">经历</span></p>
+  <h2 lang="en">Toronto → Oakville → <em>Singapore.</em></h2>
+  <h2 lang="zh">多伦多 → 奥克维尔 → 新加坡</h2>
+  <div class="tl" id="timeline" style="margin-top:40px"></div>
+</section>
+
+<section id="contact" class="contact reveal">
+  <div>
+    <p class="eyebrow"><span lang="en">Next step</span><span lang="zh">下一步</span></p>
+    <h2 lang="en">Let’s build something <em>that works.</em></h2>
+    <h2 lang="zh">一起做点<br>真正能用的东西。</h2>
+    <p lang="en">Open to AI research and engineering internships or full-time roles from March 2027.</p>
+    <p lang="zh">寻求 2027 年 3 月起的人工智能研究或工程实习、全职机会。</p>
+  </div>
+  <div class="links">
+    <a href="mailto:jiangshan1030@gmail.com"><span>jiangshan1030@gmail.com</span><span>↗</span></a>
+    <a href="https://www.linkedin.com/in/jiangshancui/" target="_blank" rel="noopener"><span>linkedin/jiangshancui</span><span>↗</span></a>
+    <a href="https://github.com/Jerry00C" target="_blank" rel="noopener"><span>github/Jerry00C</span><span>↗</span></a>
+  </div>
+</section>
+
+<footer><span>© 2026 Jerry Cui · 崔江山</span><span lang="en">Reason · See · Act</span><span lang="zh">推理 · 视觉 · 行动</span></footer>
+</div></main>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <button class="x" aria-label="Close">×</button>
+  <div id="dlg-body"></div>
+</dialog>
+
+<script>
+const T = (en, zh) => ({en, zh});
+let lang = 'en';
+try { const s = localStorage.getItem('lang'); if (s === 'zh' || s === 'en') lang = s; } catch (e) {}
+
+/* trace */
+const trace = {
+  en: [
+    ['k-user','> task: hire an AI engineer'],
+    ['k-tool','  ▸ reason()  knowledge graphs · YAGO graph QA'],
+    ['k-tool','  ▸ see()     CLIP · DINOv3 · 256k sampled frames'],
+    ['k-tool','  ▸ act()     5 agent systems · ERP RAG 10/10'],
+    ['k-tool','  ▸ ship()    K8s · Kafka · AWS · team of 5'],
+    ['k-ok',  '✓ Jerry Cui · available Mar 2027'],
+  ],
+  zh: [
+    ['k-user','> 任务：招一位 AI 工程师'],
+    ['k-tool','  ▸ reason()  知识图谱 · YAGO 图谱问答'],
+    ['k-tool','  ▸ see()     CLIP · DINOv3 · 25.6 万采样帧'],
+    ['k-tool','  ▸ act()     5 个智能体 · ERP RAG 10/10'],
+    ['k-tool','  ▸ ship()    K8s · Kafka · AWS · 5 人团队'],
+    ['k-ok',  '✓ 崔江山 · 2027 年 3 月可到岗'],
+  ]
+};
+const traceEl = document.getElementById('trace');
+let runId = 0;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function runTrace(){
+  const id = ++runId; traceEl.textContent = '';
+  const lines = trace[lang];
+  if (reduce){ lines.forEach(([c,t])=>{const s=document.createElement('span');s.className='l '+c;s.textContent=t;traceEl.append(s);}); return; }
+  const caret = document.createElement('span'); caret.className='caret';
+  for (const [cls, text] of lines){
+    const s = document.createElement('span'); s.className = 'l ' + cls; traceEl.append(s); s.after(caret);
+    for (let i = 0; i < text.length; i++){ if (id !== runId) return; s.textContent += text[i]; await new Promise(r => setTimeout(r, 18)); }
+    await new Promise(r => setTimeout(r, 320));
+  }
+}
+document.getElementById('replay').onclick = runTrace;
+
+/* pillars */
+const PIL = [
+  { key:'knowledge', glyph:'◇', verb:T('Reason','推理'), h:T('Knowledge graphs','知识图谱'), p:T('Answers grounded in facts you can trace.','让回答有据可查。'), chips:['GraphRAG','YAGO → Neo4j','SPARQL','ERP RAG'] },
+  { key:'vision', glyph:'◎', verb:T('See','视觉'), h:T('Computer vision','计算机视觉'), p:T('Catching what generative models fake.','识别生成式 AI 伪造的图像与视频。'), chips:['CLIP','DINOv3','LoRA','AUROC'] },
+  { key:'agents', glyph:'⌘', verb:T('Act','行动'), h:T('AI agents','AI 智能体'), p:T('From a question to tool calls to a result.','从一个问题，到调用工具，再到结果。'), chips:['Tool calling','Multi-agent','Memory','Human-in-loop'] },
+];
+function renderPillars(){
+  document.getElementById('pillars').innerHTML = PIL.map(p=>`<button class="pillar" data-k="${p.key}"><span class="verb">${p.verb[lang]}</span><span class="glyph">${p.glyph}</span><h3>${p.h[lang]}</h3><p>${p.p[lang]}</p><div class="chips">${p.chips.map(c=>`<span>${c}</span>`).join('')}</div><span class="go">${lang==='en'?'see projects →':'查看项目 →'}</span></button>`).join('');
+  document.querySelectorAll('.pillar').forEach(b=>b.onclick=()=>{filter=b.dataset.k;renderProjects();document.getElementById('work').scrollIntoView({behavior:reduce?'auto':'smooth'});});
+}
+
+/* projects */
+const cats = [['all',T('All','全部')],['agents',T('Agents','智能体')],['knowledge',T('Knowledge graphs','知识图谱')],['vision',T('Vision','视觉')]];
+const P = [
+  { cat:['knowledge','agents'], wide:true, repo:'https://github.com/Jerry00C/plex-rag',
+    kind:T('Enterprise · Meridian','企业 · Meridian'), title:T('ERP knowledge assistant','ERP 智能知识助手'),
+    blurb:T('Answered all ten questions in an internal ERP evaluation.','在内部 ERP 问答评测中答对全部十道题。'),
+    flow:['PDF','embed','Pinecone','answer'], stat:T('10/10 in a ten-question internal evaluation','内部十题评测：10/10'),
+    mine:T('Built the full RAG pipeline.','独立搭建完整 RAG 流程。'), tags:['RAG','Pinecone','OpenAI'] },
+  { cat:['knowledge'], repo:'https://github.com/Jerry00C/yago-sparql-demo',
+    kind:T('NUS research','NUS 科研'), title:T('YAGO LLM-to-SPARQL','YAGO 知识图谱问答'),
+    blurb:T('Questions become validated graph queries.','自然语言问题转为校验后的图谱查询。'),
+    flow:['question','typed intent','SPARQL','answer'],
+    mine:T('Built the LLM-to-SPARQL prototype. Related Neo4j and graph-embedding research is separate from this public one-hop demo.','搭建 LLM-to-SPARQL 原型。相关 Neo4j 与图嵌入研究独立于此公开单跳查询演示。'), tags:['YAGO','Neo4j','SPARQL','Pydantic'] },
+  { cat:['vision'], repo:'https://github.com/Jerry00C/Vida',
+    kind:T('Vision research','视觉研究'), title:T('VIDA-Guard32K','VIDA-Guard32K'),
+    blurb:T('Investigating AI-video detection across generators and formats.','研究跨生成器与格式变化下的 AI 视频检测。'),
+    flow:['32k videos','CLIP / DINO','LoRA','AUROC'],
+    mine:T('Visual-encoder adaptation and cross-generator evaluation.','负责视觉编码器迁移与跨生成器评测。'), tags:['PyTorch','DINOv3','LoRA'] },
+  { cat:['agents'], repo:'https://github.com/Jerry00C/oee-analysis-ai-agent',
+    kind:T('Enterprise · Manufacturing','企业 · 制造'), title:T('OEE analysis agent','OEE 制造分析智能体'),
+    blurb:T('Plain-language questions on factory data.','用自然语言分析工厂数据。'),
+    flow:['question','SQL tools','insight'],
+    mine:T('Designed and prototyped the agent and its tools.','设计并实现智能体及其工具。'), tags:['LangChain','SQL'] },
+  { cat:['vision'], repo:'https://github.com/Jerry00C/GLowCLIP',
+    kind:T('Vision research','视觉研究'), title:T('GLowCLIP','GLowCLIP'),
+    blurb:T('Studying AI-image detection under compression and degradation.','研究压缩与质量退化下的 AI 图像检测。'),
+    flow:['image','global + local','fusion','verdict'],
+    mine:T('Designed the fusion model on CLIP ViT-B/16.','基于 CLIP ViT-B/16 设计特征融合模型。'), tags:['PyTorch','CLIP'] },
+  { cat:['agents','knowledge'], team:true, repo:'https://github.com/zhexusun10/Multi-Agent-Assistance-System',
+    kind:T('Multi-agent','多智能体'), title:T('Real estate assistant','房产智能助手'),
+    blurb:T('Specialist agents find and rank homes, with human-reviewed viewing coordination.','多个智能体完成找房与推荐，并由人工确认看房安排。'),
+    flow:['request','orchestrator','agents','action'],
+    mine:T('Architecture, tool calling, hybrid retrieval, recommendation.','负责架构、工具调用、混合检索与推荐模块。'), tags:['pgvector','Neo4j','HITL'] },
+  { cat:['agents'], repo:'https://github.com/Jerry00C/EduVideoGenerator',
+    kind:T('Generative AI','生成式 AI'), title:T('Chemistry video agent','化学教学视频智能体'),
+    blurb:T('One question in, a narrated lesson out.','输入一道题，输出配音讲解视频。'),
+    flow:['question','reason','scenes','video'],
+    mine:T('Built the end-to-end pipeline.','搭建端到端流程。'), tags:['FastAPI','Manim'] },
+  { cat:['agents'], team:true, repo:'https://github.com/AndyYeom/Intern-Assignment-Agent',
+    kind:T('NUS-ISS hackathon','NUS-ISS 黑客松'), title:T('Team matching agent','团队匹配智能体'),
+    blurb:T('Balanced student teams from free-text briefs.','从文本需求自动组建均衡团队。'),
+    flow:['briefs','extract','optimise','review'],
+    mine:T('Reliability layer and matching engine.','负责可靠性层与匹配引擎。'), tags:['Pydantic','Genetic algorithm'] },
+  { cat:['agents','vision'], repo:'https://github.com/Jerry00C/ai-calendar',
+    kind:T('Multimodal · MVP','多模态 · MVP'), title:T('AI Calendar','AI 日历'),
+    blurb:T('Screenshots become calendar events.','截图一键变日程。'),
+    flow:['image','extract','review','event'],
+    mine:T('Built the app and extraction service.','开发应用与信息抽取服务。'), tags:['React Native','FastAPI'] },
+];
+let filter = 'all';
+function renderProjects(){
+  const f = document.getElementById('filters'); f.innerHTML='';
+  cats.forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l[lang];b.setAttribute('aria-pressed',k===filter);b.onclick=()=>{filter=k;renderProjects();};f.append(b);});
+  const g = document.getElementById('grid'); g.innerHTML='';
+  P.filter(p=>filter==='all'||p.cat.includes(filter)).forEach(p=>{
+    const c=document.createElement('button'); c.className='card'+(p.wide&&filter==='all'?' wide':'');
+    c.innerHTML=`<div class="top"><span>${p.kind[lang]}</span>${p.team?`<span class="team">${lang==='en'?'team':'团队'}</span>`:''}</div>
+      <h3>${p.title[lang]}</h3><p>${p.blurb[lang]}</p>
+      <div class="flow">${p.flow.map(s=>`<span>${s}</span>`).join('<i>→</i>')}</div>
+      ${p.stat?`<div class="stat">${p.stat[lang]}</div>`:''}`;
+    c.onclick=()=>openP(p); g.append(c);
+  });
+}
+const dlg=document.getElementById('dlg');
+function openP(p){
+  document.getElementById('dlg-body').innerHTML=`<p class="eyebrow">${p.kind[lang]}${p.team?(lang==='en'?' · team project':' · 团队项目'):''}</p><h3 id="dlg-title">${p.title[lang]}</h3>
+    <h4>${lang==='en'?'My part':'我的贡献'}</h4><p>${p.mine[lang]}</p>
+    <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+    <a class="btn primary" href="${p.repo}" target="_blank" rel="noopener">${lang==='en'?'View on GitHub':'在 GitHub 查看'} ↗</a>`;
+  dlg.showModal();
+}
+dlg.querySelector('.x').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target!==dlg)return;const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close();});
+
+/* timeline */
+const TL = [
+  { now:true, when:T('2026 – now','2026 – 至今'), where:T('Singapore','新加坡'), role:T('MTech AI + Research Assistant','人工智能硕士 · 研究助理'), org:T('NUS · Prof. Ng See Kiong','新加坡国立大学 · Ng See Kiong 教授'), pt:T('Knowledge-graph QA (GraphRAG) on YAGO.','基于 YAGO 的知识图谱问答（GraphRAG）。') },
+  { when:T('2025 – 2026','2025 – 2026'), where:T('Oakville, Canada','加拿大奥克维尔'), role:T('AI Practitioner','人工智能应用专员'), org:T('Wanfeng Auto · Meridian · Diamond Aircraft','万丰汽车 · Meridian · Diamond Aircraft'), pt:T('ERP RAG (10/10) and a manufacturing data agent.','ERP RAG（10/10）与制造数据智能体。') },
+  { when:T('2024 – 2025','2024 – 2025'), where:T('Toronto, Canada','加拿大多伦多'), role:T('Full-Stack Engineering Lead','全栈工程负责人'), org:T('Utechia (startup)','Utechia（初创公司）'), pt:T('Led 5 engineers on K8s, Kafka and AWS.','带领 5 人团队，K8s、Kafka、AWS。') },
+  { when:T('2019 – 2024','2019 – 2024'), where:T('Toronto, Canada','加拿大多伦多'), role:T('Computer Engineering · AI minor','计算机工程 · 人工智能工程辅修'), org:T('University of Toronto · Informatica SWE intern','多伦多大学 · Informatica 软件工程实习'), pt:T('Clinical NLP capstone: weighted F1 up to 99.1%.','临床 NLP 毕设：加权 F1 最高 99.1%。') },
+];
+function renderTimeline(){
+  document.getElementById('timeline').innerHTML = TL.map(t=>`<div class="ti${t.now?' now':''}"><div class="when"><b>${t.when[lang]}</b>${t.where[lang]}</div><div><h3>${t.role[lang]}</h3><div class="org">${t.org[lang]}</div><ul><li>${t.pt[lang]}</li></ul></div></div>`).join('');
+}
+
+/* language */
+function setLang(l){
+  lang=l; document.documentElement.dataset.lang=l; document.documentElement.lang = l==='zh'?'zh-CN':'en';
+  document.getElementById('lang').textContent = l==='en'?'中文':'EN';
+  try{localStorage.setItem('lang',l);}catch(e){}
+  renderPillars(); renderProjects(); renderTimeline(); runTrace();
+}
+document.getElementById('lang').onclick=()=>setLang(lang==='en'?'zh':'en');
+setLang(lang);
+
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08}) : null;
+document.querySelectorAll('.reveal').forEach(el=> io ? io.observe(el) : el.classList.add('in'));
+</script>
+</body>
+</html>
